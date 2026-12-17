@@ -69,7 +69,7 @@ if st.button("Check my credit score"):
     rows = []
     for name, change in [("Shorter loan (-12 months)", {"duration": max(nums["duration"][0], inp["duration"] - 12)}),
                          ("Smaller loan (-30%)", {"credit_amount": max(nums["credit_amount"][0], inp["credit_amount"] * 0.7)}),
-                         ("Longer loan (+12 months)", {"duration": min(nums["duration"][1], inp["duration"] + 12)})]:
+                         ("Bigger loan (+30%)", {"credit_amount": min(nums["credit_amount"][1], inp["credit_amount"] * 1.3)})]:
         d2 = {**inp, **change}
         s2, _ = score_of(d2)
         rows.append((name, s2, s2 - s))
